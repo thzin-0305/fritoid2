@@ -513,7 +513,7 @@ function normalAI(e,dt){
  if(!e.hurt&&!climbing){
   const speed=24+(e.slot%4)*5;
   if(!flying&&e.perch!==null&&!(Math.abs(vertical)<18&&hero.x>=e.left-8&&hero.x<=e.right+8))patrol(e,e.left,e.right,speed,dt,x=>{e.x=x});
-  else if(Math.abs(distance)>30&&(flying||Math.abs(distance)<190)){
+  else if(Math.abs(distance)>30){
    e.face=Math.sign(distance)||e.face;
    e.x=clamp(e.x+e.face*speed*dt,flying?18:e.left,flying?W-18:e.right);
   }
